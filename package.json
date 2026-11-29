@@ -1,0 +1,16 @@
+{
+  "name": "@kahlani84/pnpm-config",
+  "version": "1.0.0",
+  "description": "One version catalog for the owner's repos, as a pnpm config dependency (declarative: no code runs at install)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielgebhardt/pnpm-config.git"
+  },
+  "files": [
+    "config.yaml"
+  ],
+  "pnpm": {
+    "config": "./config.yaml"
+  }
+}

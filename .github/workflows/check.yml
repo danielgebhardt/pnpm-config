@@ -1,0 +1,24 @@
+# Every pull request and push to main: the catalog works with pnpm itself (exact versions that exist and are at
+# least a day old), and the package holds only what it should.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install -g pnpm@12.23.0
+      - run: node scripts/check-catalog.mjs
+      - name: the package holds only LICENSE, README.md, config.yaml and package.json
+        run: |
+          files=$(npm pack --dry-run --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].files.map(f=>f.path).sort().join(" ")))')
+          echo "packed: $files"
+          test "$files" = "LICENSE README.md config.yaml package.json"

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://json.schemastore.org/pnpm-workspace.json
+# The shared versions. Exact versions only (no ranges); each at least a day old when published (pnpm's
+# minimumReleaseAge). Repos take them with "catalog:" (the default catalog) or "catalog:game".
+catalog:
+  "@types/node": 24.19.4
+  playwright: 1.65.1
+  sharp: 0.35.6
+  typescript: 7.0.2
+  vite: 8.4.0
+  vitest: 5.1.2
+catalogs:
+  game:
+    phaser: 4.2.1
