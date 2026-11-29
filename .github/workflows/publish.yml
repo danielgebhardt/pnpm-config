@@ -1,0 +1,32 @@
+# Publishes @kahlani84/pnpm-config to npm when the owner pushes a v* tag (a tag ruleset lets only the owner create
+# one), after the owner approves the run in the "npm" environment. npm accepts it through trusted publishing (OIDC):
+# no npm token exists anywhere. npm adds provenance (which workflow, which commit) on its own.
+name: publish
+on:
+  push:
+    tags: ['v*']
+permissions:
+  id-token: write   # OIDC for npm's trusted publishing
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest   # npm doesn't accept trusted publishing from self-hosted runners
+    environment: npm         # the owner's approval
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - run: npm install -g npm@^11.5.1 pnpm@12.23.0   # trusted publishing needs npm 11.5.1 or newer
+      - run: npm --version && pnpm --version
+      - name: the tag matches package.json's version
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: node scripts/check-catalog.mjs
+      - name: the package holds only LICENSE, README.md, config.yaml and package.json
+        run: |
+          files=$(npm pack --dry-run --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].files.map(f=>f.path).sort().join(" ")))')
+          echo "packed: $files"
+          test "$files" = "LICENSE README.md config.yaml package.json"
+      - run: npm publish --access public
