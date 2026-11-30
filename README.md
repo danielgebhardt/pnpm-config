@@ -36,3 +36,6 @@ Then in `package.json`: `"vite": "catalog:"` for the default catalog, `"phaser":
 
 Publishing: GitHub Actions only, through npm's trusted publishing (no token), with provenance; tags `v*` only by the
 owner (a tag ruleset); every run needs the owner's approval.
+
+1.0.0 was published once by hand (npm offers trusted publishing only for a package that exists); every version from
+1.0.1 on comes from the `publish` workflow, with provenance. The catalog itself is the same in 1.0.0 and 1.0.1.
