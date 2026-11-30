@@ -1,6 +1,6 @@
 {
   "name": "@kahlani84/pnpm-config",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "One version catalog for the owner's repos, as a pnpm config dependency (declarative: no code runs at install)",
   "license": "MIT",
   "repository": {
