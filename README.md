@@ -12,7 +12,7 @@ The plan, the reasons and the security notes live in the home lab's runbook 08 (
 ```yaml
 # pnpm-workspace.yaml
 configDependencies:
-  "@kahlani84/pnpm-config": "1.0.1"
+  "@kahlani84/pnpm-config": "1.1.0"
 include:
   "@kahlani84/pnpm-config": [catalog, catalogs.game]
 pnpmfile: []
@@ -28,10 +28,10 @@ Then in `package.json`: `"vite": "catalog:"` for the default catalog, `"phaser":
 
 ## A version bump
 
-1. A pull request that edits [`config.yaml`](config.yaml): exact versions only, each at least a day old. The `check`
-   workflow resolves every entry with pnpm and fails otherwise (`node scripts/check-catalog.mjs` locally).
-2. After the merge, the owner bumps `version` in `package.json` on `main`, tags `v<version>`, and approves the
-   `publish` run in the `npm` environment.
+1. A pull request that edits [`config.yaml`](config.yaml) and bumps `version` in `package.json`: exact versions
+   only, each at least a day old. The `check` workflow resolves every entry with pnpm and fails otherwise
+   (`node scripts/check-catalog.mjs` locally).
+2. After the merge, the owner tags `v<version>` on `main` and approves the `publish` run in the `npm` environment.
 3. A day later at the earliest, each repo: `pnpm update @kahlani84/pnpm-config`, its checks, a pull request.
 
 Publishing: GitHub Actions only, through npm's trusted publishing (no token), with provenance; tags `v*` only by the

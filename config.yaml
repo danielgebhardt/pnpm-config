@@ -2,12 +2,16 @@
 # The shared versions. Exact versions only (no ranges); each at least a day old when published (pnpm's
 # minimumReleaseAge). Repos take them with "catalog:" (the default catalog) or "catalog:game".
 catalog:
-  "@types/node": 24.19.4
-  playwright: 1.65.1
+  "@types/node": 24.19.5
+  playwright: 1.66.1
   sharp: 0.35.6
-  typescript: 7.0.2
-  vite: 8.4.0
+  typescript: 7.1.2
+  vite: 8.4.4
   vitest: 5.1.2
 catalogs:
   game:
-    phaser: 4.2.1
+    "@capacitor/android": 8.7.1
+    "@capacitor/cli": 8.7.1
+    "@capacitor/core": 8.7.1
+    "@capacitor/ios": 8.7.1
+    phaser: 4.3.0
